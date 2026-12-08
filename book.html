@@ -169,6 +169,17 @@ body {
   font-weight: 500;
 }
 
+/* FORM PRIVACY NOTICE */
+.form-privacy {
+  font-size: 11px;
+  color: #666;
+  text-align: center;
+  margin: 14px auto 0;
+  line-height: 1.6;
+}
+.form-privacy a { color: #888; text-decoration: underline; }
+.form-privacy a:hover { color: #bbb; }
+
 /* FOOTER */
 .footer {
   border-top: 1px solid var(--border);
@@ -188,9 +199,28 @@ body {
   font-size: 11px;
   color: #4a4a4a;
   line-height: 1.75;
-  max-width: 560px;
+  max-width: 620px;
   margin: 0 auto;
 }
+.footer-biz {
+  font-size: 11px;
+  color: #666;
+  line-height: 1.75;
+  max-width: 680px;
+  margin: 0 auto 6px;
+}
+.footer-links {
+  font-size: 11px;
+  color: #666;
+  line-height: 1.75;
+  margin: 0 auto 10px;
+}
+.footer-links a, .footer-biz a {
+  color: #888;
+  text-decoration: underline;
+}
+.footer-links a:hover, .footer-biz a:hover { color: #bbb; }
+.footer-links a { margin: 0 2px; }
 
 /* REVEAL */
 .reveal {
@@ -286,6 +316,8 @@ body {
       </script>
     </div>
 
+    <p class="form-privacy">By applying you agree to our <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms</a>.</p>
+
     <div class="micro-trust reveal" style="transition-delay:0.1s">
       <div class="micro-trust-item">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#7BF060" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
@@ -307,7 +339,9 @@ body {
 <!-- FOOTER -->
 <footer class="footer">
   <div class="footer-inner">
-    <p class="footer-copy">2025 Scale Info. All rights reserved.</p>
+    <p class="footer-biz">Scale Info Pty Ltd, ABN 21 703 596 230, 3001/1 Oracle Boulevard, Broadbeach QLD 4218. 0413 782 400, <a href="mailto:support@scaleinfo.com.au">support@scaleinfo.com.au</a></p>
+    <p class="footer-links"><a href="/about">About</a> &middot; <a href="/contact">Contact</a> &middot; <a href="/privacy">Privacy Policy</a> &middot; <a href="/terms">Terms of Use</a> &middot; <a href="/refunds">Refund and Cancellation Policy</a></p>
+    <p class="footer-copy">&copy; 2026 Scale Info Pty Ltd. All rights reserved.</p>
     <p class="footer-disclaimer">This site is not a part of the Facebook website or Facebook Inc. Additionally, this site is NOT endorsed by Facebook in any way. FACEBOOK is a trademark of FACEBOOK, Inc. Results vary. The case studies shown are real results from real clients but are not guaranteed.</p>
   </div>
 </footer>
