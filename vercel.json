@@ -1,7 +1,4 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false,
-  "crons": [
-    { "path": "/api/vsl-report", "schedule": "0 */6 * * *" }
-  ]
+  "trailingSlash": false
 }
