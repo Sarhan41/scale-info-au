@@ -1,4 +1,10 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/api/close-webhook",
+      "destination": "https://winning-streak.vercel.app/api/close-webhook"
+    }
+  ]
 }
