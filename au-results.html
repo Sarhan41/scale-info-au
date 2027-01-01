@@ -237,44 +237,159 @@ footer a:hover{color:#999}
   iframe[src*="usecortana"],iframe[src*="cortana"],[id*="cortana"],[class*="cortana"]{bottom:72px!important}
 }
 
-/* Client interviews */
-.client-results{width:min(var(--max),100% - 40px);margin:0 auto 38px}
-.client-results h2{display:flex;align-items:center;gap:20px;margin:0 0 20px;font-size:clamp(22px,3vw,28px);font-weight:800;letter-spacing:-.03em;color:var(--white);line-height:1.2}
-.client-results h2::before,.client-results h2::after{content:"";flex:1;height:1px;background:#2c2c2c}
-.results-list{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.result-link{display:block;color:var(--text);text-align:center;text-decoration:none;border-radius:12px}
-.result-image{display:block;position:relative;overflow:hidden;border-radius:12px;aspect-ratio:16/9;background:#171717}
-.result-image img{display:block;width:100%;height:100%;object-fit:cover}
-.result-image::after{content:"";position:absolute;inset:0;margin:auto;width:42px;height:42px;border-radius:50%;border:1px solid #ffffff80;box-shadow:0 2px 14px #0005;background:#090909c9 center/40% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='white' d='M3 1L15 8L3 15Z'/%3E%3C/svg%3E")}
-.result-link:hover .result-image::after,.result-link:focus-visible .result-image::after{background-color:#080808;border-color:var(--green);box-shadow:0 0 0 3px #7bf06044}
-.client-results a:focus-visible,.interview-dialog :focus-visible{outline:2px solid var(--green);outline-offset:4px}
-.result-copy{display:block;margin-top:14px;font-size:14px;font-weight:500;line-height:1.45}
-.result-role{display:block;font-size:12px;font-weight:600;color:#b1b1b1}
-.result-copy strong{display:block;color:var(--green);font-size:clamp(26px,3.8vw,33px);font-weight:900;letter-spacing:-.035em;line-height:1.12;margin:4px 0}
-.result-more{display:flex;align-items:center;justify-content:center;gap:8px;width:fit-content;margin:19px auto 0;padding:7px 0;color:var(--white);text-decoration:none;font-size:13px;font-weight:600}
-.result-more span{color:var(--green);font-size:17px}
-.result-more:hover{color:var(--green)}
-.interview-dialog{margin:auto;width:min(94vw,900px,145vh);border:1px solid #333;border-radius:14px;background:#101010;color:white}
-.interview-dialog::backdrop{background:#000d}
-.interview-dialog[open]{display:flex;flex-direction:column}
-.interview-bar{display:flex;align-items:center;justify-content:space-between;padding:5px 8px 5px 16px;font-size:14px;gap:8px}
-.interview-bar button{color:white;border:0;background:transparent;font-size:28px;cursor:pointer;width:44px;height:44px}
-.interview-dialog iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:black}
-.interview-dialog a{margin:12px auto;color:var(--green);font-size:13px}
-html:has(.interview-dialog[open]){overflow:hidden}
-@media(max-width:680px){
-  .client-results{width:calc(100% - 32px);max-width:475px;margin-bottom:24px}
-  .client-results h2{margin-bottom:16px;gap:14px}
-  .results-list{grid-template-columns:1fr;gap:0}
-  .results-list li+li{border-top:1px solid #242424;margin-top:14px;padding-top:14px}
-  .result-link{display:grid;grid-template-columns:41% 1fr;align-items:center;gap:14px;text-align:left}
-  .result-copy{margin:0;font-size:13px;text-wrap:pretty;line-height:1.35}
-  .result-copy strong{margin:3px 0;font-size:clamp(22px,6.4vw,27px)}
-  .result-role{font-size:11.5px}
-  .result-image{border-radius:8px}
-  .result-image::after{width:31px;height:31px}
-  .result-more{margin-top:11px}
+/* Regional case studies from /wins */
+    #client-results {
+      --bg: #0a0a0a;
+      --surface: #111111;
+      --border: #1f1f1f;
+      --green: #7bf060;
+      --green-hi: #9dfa82;
+      --white: #ffffff;
+      --text: #e2e2e2;
+      /* 5.5:1 on --surface, clears WCAG AA for the small text it is used on. */
+      --muted: #8a8a8a;
+      --max: 1080px;
+      --r: 12px;
+      --space-md: clamp(20px, 3vw, 32px);
+      --space-lg: clamp(32px, 5vw, 56px);
+      --space-xl: clamp(48px, 7vw, 80px);
+    }
+
+    #client-results img { display: block; max-width: 100%; }
+    #client-results a { color: inherit; }
+
+    #client-results .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+
+    #client-results .label {
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.5;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    #client-results h2, #client-results h3 { color: white; font-weight: 900; text-wrap: balance; }
+    #client-results h2 { text-align: center; font-size: clamp(26px,4vw,34px); line-height: 1.16; letter-spacing: -.03em; }
+    #client-results h3 { margin: 9px 0 16px; font-size: clamp(25px,3vw,32px); line-height: 1.14; letter-spacing: -.03em; }
+    #client-results .group { padding-top: var(--space-lg); }
+    #client-results .cs { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px,4vw,48px);
+      align-items: center; padding: clamp(26px,3.5vw,40px) 0; border-bottom: 1px solid var(--border); }
+    #client-results .cs:last-of-type { border-bottom: 0; }
+    #client-results .b { color: #cecece; }
+    #client-results .media { scroll-margin-block: 90px; }
+    #client-results .watch { color: #b9b9b9; font-size: 13px; text-underline-offset: 3px; }
+    #client-results .watch:hover { color: var(--green); }
+    #client-results .more { margin-top: 16px; }
+    #client-results .bullets { display: flex; flex-direction: column; gap: 9px; list-style: none; }
+    #client-results .b {
+      position: relative;
+      padding-left: 20px;
+      font-size: 14.5px;
+      line-height: 1.55;
+    }
+    #client-results .b::before {
+      content: '';
+      position: absolute;
+      top: 9px;
+      left: 0;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+    #client-results .b--after { color: var(--white); font-weight: 600; }
+
+    /* Media */
+    #client-results .media {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #000;
+    }
+    #client-results .media iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+    #client-results .win-yt {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      border: 0;
+      background: #000;
+      cursor: pointer;
+    }
+    #client-results .win-yt img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: .96;
+      transition: opacity .25s, transform .35s;
+    }
+    #client-results .win-yt:hover img { opacity: 1; transform: scale(1.03); }
+    /* The ring draws inward because .media clips overflow. */
+    #client-results .win-yt:focus-visible { outline: 3px solid var(--green); outline-offset: -3px; }
+
+    #client-results .win-yt-play {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 8px 30px rgba(123, 240, 96, .35);
+      transform: translate(-50%, -50%);
+      transition: transform .25s;
+    }
+    #client-results .win-yt-play::before {
+      content: '';
+      margin-left: 3px;
+      border-style: solid;
+      border-width: 9px 0 9px 15px;
+      border-color: transparent transparent transparent #080808;
+    }
+    #client-results .win-yt:hover .win-yt-play { transform: translate(-50%, -50%) scale(1.08); }
+
+    /* Wins: CSS columns so mixed portrait and landscape shots balance without gaps */
+    #client-results .wins { column-count: 3; column-gap: 18px; padding: var(--space-md) 0 var(--space-lg); }
+    #client-results .win {
+      width: 100%;
+      margin: 0 0 18px;
+      overflow: hidden;
+      break-inside: avoid;
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      background: var(--surface);
+    }
+    #client-results .win img { width: 100%; height: auto; }
+
+    @media (max-width: 850px) {
+      #client-results .cs { grid-template-columns: 1fr; gap: 20px; }
+      #client-results .media { grid-row: 1; }
+      #client-results .wrap { max-width: 650px; }
+      #client-results .wins { column-count: 2; }
+    }
+    @media (max-width: 640px) {
+      #client-results .wins { column-count: 1; }
+      #client-results .win-yt-play { width:52px; height:52px; }
+    }
+
+#client-results .group:first-child { padding-top:0; }
+#client-results .win-yt img { display:block; }
+#client-results .cs { min-width:0; }
+#client-results .cs > * { min-width:0; }
+#client-results .win-yt:focus-visible { outline:3px solid var(--green); outline-offset:-3px; }
+@media (prefers-reduced-motion: reduce) {
+  #client-results * { transition:none !important; }
 }
+#client-results .cs--nomedia {grid-template-columns:1fr}
+@media(max-width:640px){ #apply.form-section{padding-bottom:56px!important} }
 </style>
 <script async src="https://app.usecortana.ai/api/hub/v1/cmrgzf02f0002hu0a1iny2lag"></script>
 </head>
@@ -319,43 +434,6 @@ See If You Qualify &#8594;
       <p class="cta-note">No obligation &nbsp;&middot;&nbsp; Takes 2 minutes to apply</p>
     </div>
   </div>
-</section>
-
-<section class="client-results" aria-labelledby="results-title">
-  <h2 id="results-title">Client results</h2>
-  <ul class="results-list">
-    <li>
-      <a class="result-link" href="https://youtu.be/qWTPopV28-c" target="_blank" rel="noopener" aria-label="Watch interview with tourism business coach — A$116K in his first month">
-        <span class="result-image"><img src="https://i.ytimg.com/vi/qWTPopV28-c/maxres2.jpg" loading="lazy" decoding="async" alt=""></span>
-        <span class="result-copy">
-          <span class="result-role">Tourism business coach</span>
-          <strong>A$116K</strong>
-          in his first month
-        </span>
-      </a>
-    </li>
-    <li>
-      <a class="result-link" href="https://youtu.be/n4zPi0KMbdo" target="_blank" rel="noopener" aria-label="Watch interview with sales trainer — $98K in sales in his first month">
-        <span class="result-image"><img src="https://i.ytimg.com/vi/n4zPi0KMbdo/maxres2.jpg" loading="lazy" decoding="async" alt=""></span>
-        <span class="result-copy">
-          <span class="result-role">Sales trainer</span>
-          <strong>$98K</strong>
-          in sales in his first month
-        </span>
-      </a>
-    </li>
-    <li>
-      <a class="result-link" href="https://youtu.be/i8YeDkzhaXY" target="_blank" rel="noopener" aria-label="Watch interview with digital marketing agency — $54K in work booked by 3 new clients">
-        <span class="result-image"><img src="https://i.ytimg.com/vi/i8YeDkzhaXY/hq2.jpg" loading="lazy" decoding="async" alt=""></span>
-        <span class="result-copy">
-          <span class="result-role">Digital marketing agency</span>
-          <strong>$54K</strong>
-          in work booked by 3 new clients
-        </span>
-      </a>
-    </li>
-  </ul>
-  <a class="result-more" href="https://scaleinfo.com.au/wins" target="_blank" rel="noopener">See all client results <span aria-hidden="true">↗</span></a>
 </section>
 
 <section class="stats-section">
@@ -404,6 +482,585 @@ See If You Qualify &#8594;
   </div>
 </section>
 
+<div id="client-results" role="region" aria-labelledby="results-heading">
+    <section class="group wrap" id="interviews">
+      <h2 id="results-heading">Client Results</h2>
+      <article class="cs">
+        <div>
+          <p class="label">Tourism business coach</p>
+          <h3>A$116K in his first month</h3>
+          <ul class="bullets">
+            <li class="b">His coaching business averaged A$50K a month over the previous six months.</li>
+            <li class="b">He already had an offer. He needed help writing the ads and getting the funnel live.</li>
+            <li class="b b--after">In October, his first month with Scale Info, he more than doubled that average.</li>
+          </ul>
+          <p class="more"><a class="watch" href="https://youtu.be/qWTPopV28-c" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </div>
+        <div class="media">
+          <a class="win-yt" href="https://youtu.be/qWTPopV28-c" data-yt="qWTPopV28-c" aria-label="Play video – Tourism business coach – A$116K in his first month">
+            <img src="https://i.ytimg.com/vi/qWTPopV28-c/maxresdefault.jpg" alt="" loading="lazy" decoding="async">
+            <span class="win-yt-play" aria-hidden="true"></span>
+          </a>
+        </div>
+      </article>
+      <article class="cs">
+        <div>
+          <p class="label">Coaching for pet creators</p>
+          <h3>She made $55K and left her corporate job</h3>
+          <ul class="bullets">
+            <li class="b">She taught dog owners how to land paid brand deals on Instagram.</li>
+            <li class="b">She added coaching to a lower-priced product she was already selling.</li>
+            <li class="b b--after">She made $55K while working full-time, then quit her job.</li>
+          </ul>
+          <p class="more"><a class="watch" href="https://youtu.be/N50LvM2PGUw" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </div>
+        <div class="media">
+          <a class="win-yt" href="https://youtu.be/N50LvM2PGUw" data-yt="N50LvM2PGUw" aria-label="Play video – Coaching for pet creators – She made $55K and left her corporate job">
+            <img src="https://i.ytimg.com/vi/N50LvM2PGUw/hq2.jpg" alt="" loading="lazy" decoding="async">
+            <span class="win-yt-play" aria-hidden="true"></span>
+          </a>
+        </div>
+      </article>
+      <article class="cs">
+        <div>
+          <p class="label">Sales trainer</p>
+          <h3>$98K in sales in his first month</h3>
+          <ul class="bullets">
+            <li class="b">He teaches salespeople how to close more deals with the leads they already have.</li>
+            <li class="b">One new client bought training for six staff members.</li>
+            <li class="b b--after">He’d closed $98K before the month was over.</li>
+          </ul>
+          <p class="more"><a class="watch" href="https://youtu.be/n4zPi0KMbdo" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </div>
+        <div class="media">
+          <a class="win-yt" href="https://youtu.be/n4zPi0KMbdo" data-yt="n4zPi0KMbdo" aria-label="Play video – Sales trainer – $98K in sales in his first month">
+            <img src="https://i.ytimg.com/vi/n4zPi0KMbdo/maxresdefault.jpg" alt="" loading="lazy" decoding="async">
+            <span class="win-yt-play" aria-hidden="true"></span>
+          </a>
+        </div>
+      </article>
+      <article class="cs">
+        <div>
+          <p class="label">Digital marketing agency</p>
+          <h3>Three clients booked $54K of work</h3>
+          <ul class="bullets">
+            <li class="b">Her agency was bringing in $25K a month, but she was taking almost any job to keep five people on the payroll.</li>
+            <li class="b">She started choosing clients who wanted the work her team did best.</li>
+            <li class="b b--after">Three new clients booked $54K of work over about three months.</li>
+          </ul>
+          <p class="more"><a class="watch" href="https://youtu.be/i8YeDkzhaXY" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </div>
+        <div class="media">
+          <a class="win-yt" href="https://youtu.be/i8YeDkzhaXY" data-yt="i8YeDkzhaXY" aria-label="Play video – Digital marketing agency – Three clients booked $54K of work">
+            <img src="https://i.ytimg.com/vi/i8YeDkzhaXY/hq2.jpg" alt="" loading="lazy" decoding="async">
+            <span class="win-yt-play" aria-hidden="true"></span>
+          </a>
+        </div>
+      </article>
+      <article class="cs">
+        <div>
+          <p class="label">Anxiety Coach</p>
+          <h3>$40K → $100K/month</h3>
+          <ul class="bullets">
+            <li class="b">Stuck at $40K/mo, not knowing how to run ads and burned by a program that couldn't help scale him.</li>
+            <li class="b">Installed a paid acquisition layer, placed an A+ setter and a closer.</li>
+            <li class="b b--after">Hit $100K/mo two months later.</li>
+          </ul>
+          <p class="more"><a class="watch" href="https://youtu.be/D7mGJDtod-Q" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </div>
+        <div class="media">
+          <a class="win-yt" href="https://youtu.be/D7mGJDtod-Q" data-yt="D7mGJDtod-Q" aria-label="Play video – Anxiety Coach – $40K → $100K/month">
+            <img src="https://i.ytimg.com/vi/D7mGJDtod-Q/maxresdefault.jpg" alt="" loading="lazy" decoding="async">
+            <span class="win-yt-play" aria-hidden="true"></span>
+          </a>
+        </div>
+      </article>
+      <article class="cs">
+        <div>
+          <p class="label">Client interview</p>
+          <h3>$130K/month</h3>
+          <p class="more"><a class="watch" href="https://youtu.be/M-anTmuE6ws" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </div>
+        <div class="media">
+          <a class="win-yt" href="https://youtu.be/M-anTmuE6ws" data-yt="M-anTmuE6ws" aria-label="Play video – Client interview – $130K/month">
+            <img src="https://i.ytimg.com/vi/M-anTmuE6ws/maxresdefault.jpg" alt="" loading="lazy" decoding="async">
+            <span class="win-yt-play" aria-hidden="true"></span>
+          </a>
+        </div>
+      </article>
+      <article class="cs">
+        <div>
+          <p class="label">Real Estate Marketing Agency</p>
+          <h3>$65K in his first month</h3>
+          <ul class="bullets">
+            <li class="b">Relied on referrals and in-person meetings for 3 years, with inconsistent $25–60K months.</li>
+            <li class="b">Turned a few grand in ad spend into $25K back in week one.</li>
+            <li class="b b--after">Now waking up to booked calls and on track for his first $100K month.</li>
+          </ul>
+          <p class="more"><a class="watch" href="https://youtu.be/N7-TWMiG1Tk" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </div>
+        <div class="media">
+          <a class="win-yt" href="https://youtu.be/N7-TWMiG1Tk" data-yt="N7-TWMiG1Tk" aria-label="Play video – Real Estate Marketing Agency – $65K in his first month">
+            <img src="https://i.ytimg.com/vi/N7-TWMiG1Tk/maxresdefault.jpg" alt="" loading="lazy" decoding="async">
+            <span class="win-yt-play" aria-hidden="true"></span>
+          </a>
+        </div>
+      </article>
+      <article class="cs">
+        <div>
+          <p class="label">Business Consultant</p>
+          <h3>$0 → $20K/month</h3>
+          <ul class="bullets">
+            <li class="b">Had no audience, no offer and no case studies.</li>
+            <li class="b">Launched a brand new offer through a combination of organic content and paid acquisition, built all the systems for conversion and scaling.</li>
+            <li class="b b--after">Hit $20K/month within three months.</li>
+          </ul>
+          <p class="more"><a class="watch" href="https://youtu.be/GH6YUtQzbCw" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </div>
+        <div class="media">
+          <a class="win-yt" href="https://youtu.be/GH6YUtQzbCw" data-yt="GH6YUtQzbCw" aria-label="Play video – Business Consultant – $0 → $20K/month">
+            <img src="https://i.ytimg.com/vi/GH6YUtQzbCw/maxresdefault.jpg" alt="" loading="lazy" decoding="async">
+            <span class="win-yt-play" aria-hidden="true"></span>
+          </a>
+        </div>
+      </article>
+      <article class="cs">
+        <div>
+          <p class="label">Webinar sales</p>
+          <h3>$140,000 in 14 days</h3>
+          <ul class="bullets">
+            <li class="b">Did $5K from their previous webinar.</li>
+            <li class="b">Built and ran their entire webinar A-Z.</li>
+            <li class="b b--after">Hit $60K cash on their last webinar.</li>
+          </ul>
+          <p class="more"><a class="watch" href="https://youtu.be/B6r48o5KzXk" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </div>
+        <div class="media">
+          <a class="win-yt" href="https://youtu.be/B6r48o5KzXk" data-yt="B6r48o5KzXk" aria-label="Play video – Webinar sales – $140,000 in 14 days">
+            <img src="https://i.ytimg.com/vi/B6r48o5KzXk/maxresdefault.jpg" alt="" loading="lazy" decoding="async">
+            <span class="win-yt-play" aria-hidden="true"></span>
+          </a>
+        </div>
+      </article>
+      <article class="cs">
+        <div>
+          <p class="label">Appointment Setting Coach</p>
+          <h3>$4K → $60K/month</h3>
+          <ul class="bullets">
+            <li class="b">Was at $4K/mo.</li>
+            <li class="b">Built an offer that had potential to crush it, generated the money to launch ads through a referral system, created an Instagram stories strategy for $10k days, and YouTube strategy to scale even faster, as well as a killer team.</li>
+            <li class="b b--after">Crossed $44K/mo within 6 weeks, then $60K/mo, hitting multiple $10K days, achieved 12X ROAS in his first time ever running ads.</li>
+          </ul>
+          <p class="more"><a class="watch" href="https://youtu.be/A2ISl6QPPc8" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </div>
+        <div class="media">
+          <a class="win-yt" href="https://youtu.be/A2ISl6QPPc8" data-yt="A2ISl6QPPc8" aria-label="Play video – Appointment Setting Coach – $4K → $60K/month">
+            <img src="https://i.ytimg.com/vi/A2ISl6QPPc8/maxresdefault.jpg" alt="" loading="lazy" decoding="async">
+            <span class="win-yt-play" aria-hidden="true"></span>
+          </a>
+        </div>
+      </article>
+      <article class="cs">
+        <div>
+          <p class="label">AI Agency Coach</p>
+          <h3>$54K → $102K/month</h3>
+          <ul class="bullets">
+            <li class="b">Was at $54K/mo and struggling with ads, setting and content.</li>
+            <li class="b">Installed the Profile Funnel by rebuilding the paid and organic marketing engine and installing the right setting process.</li>
+            <li class="b b--after">Hit $102K/mo three weeks later.</li>
+          </ul>
+          <p class="more"><a class="watch" href="https://youtu.be/lNwEJzWMfUc" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </div>
+        <div class="media">
+          <a class="win-yt" href="https://youtu.be/lNwEJzWMfUc" data-yt="lNwEJzWMfUc" aria-label="Play video – AI Agency Coach – $54K → $102K/month">
+            <img src="https://i.ytimg.com/vi/lNwEJzWMfUc/maxresdefault.jpg" alt="" loading="lazy" decoding="async">
+            <span class="win-yt-play" aria-hidden="true"></span>
+          </a>
+        </div>
+      </article>
+      <article class="cs">
+        <div>
+          <p class="label">Ecom Marketing Agency</p>
+          <h3>$20K → $116.5K/month</h3>
+          <ul class="bullets">
+            <li class="b">Stuck at $20–30K/mo for a year, charging just $2K/month.</li>
+            <li class="b">Reframed the offer, switched to upfront payment and scaled ad spend.</li>
+            <li class="b b--after">$116,500 in one month and now doing $100–150K/mo.</li>
+          </ul>
+          <p class="more"><a class="watch" href="https://youtu.be/XpFGWSQ7YqA" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </div>
+        <div class="media">
+          <a class="win-yt" href="https://youtu.be/XpFGWSQ7YqA" data-yt="XpFGWSQ7YqA" aria-label="Play video – Ecom Marketing Agency – $20K → $116.5K/month">
+            <img src="https://i.ytimg.com/vi/XpFGWSQ7YqA/maxresdefault.jpg" alt="" loading="lazy" decoding="async">
+            <span class="win-yt-play" aria-hidden="true"></span>
+          </a>
+        </div>
+      </article>
+      <article class="cs">
+        <div>
+          <p class="label">Sales systems</p>
+          <h3>$15K → $60K/month</h3>
+          <ul class="bullets">
+            <li class="b">Was at $15K/mo.</li>
+            <li class="b">Installed the right tracking, built and optimised sales systems.</li>
+            <li class="b b--after">Hit $60K/mo.</li>
+          </ul>
+          <p class="more"><a class="watch" href="https://youtu.be/F5tDVNQPXhQ" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </div>
+        <div class="media">
+          <a class="win-yt" href="https://youtu.be/F5tDVNQPXhQ" data-yt="F5tDVNQPXhQ" aria-label="Play video – Sales systems – $15K → $60K/month">
+            <img src="https://i.ytimg.com/vi/F5tDVNQPXhQ/maxresdefault.jpg" alt="" loading="lazy" decoding="async">
+            <span class="win-yt-play" aria-hidden="true"></span>
+          </a>
+        </div>
+      </article>
+      <article class="cs">
+        <div>
+          <p class="label">Mindset Coach</p>
+          <h3>$97K in one month</h3>
+          <ul class="bullets">
+            <li class="b">Stuck at $20–30K/mo for months.</li>
+            <li class="b">Installed the right marketing systems, frameworks and sales team.</li>
+            <li class="b b--after">Did $97K the very next month.</li>
+          </ul>
+          <p class="more"><a class="watch" href="https://youtu.be/tXA7TmGh7Zk" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </div>
+        <div class="media">
+          <a class="win-yt" href="https://youtu.be/tXA7TmGh7Zk" data-yt="tXA7TmGh7Zk" aria-label="Play video – Mindset Coach – $97K in one month">
+            <img src="https://i.ytimg.com/vi/tXA7TmGh7Zk/maxresdefault.jpg" alt="" loading="lazy" decoding="async">
+            <span class="win-yt-play" aria-hidden="true"></span>
+          </a>
+        </div>
+      </article>
+      <article class="cs">
+        <div>
+          <p class="label">Paid Ads Agency</p>
+          <h3>$50K → $100K+/month</h3>
+          <ul class="bullets">
+            <li class="b">Ran ads for 18 months and never consistently outpaced churn.</li>
+            <li class="b">Rebuilt the offer with a guarantee and a defined outcome, then diversified his ad creative.</li>
+            <li class="b b--after">Doubled his client roster in a single month and his monthly revenue to $100K+.</li>
+          </ul>
+          <p class="more"><a class="watch" href="https://youtu.be/OLQrB2E9tOA" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </div>
+        <div class="media">
+          <a class="win-yt" href="https://youtu.be/OLQrB2E9tOA" data-yt="OLQrB2E9tOA" aria-label="Play video – Paid Ads Agency – $50K → $100K+/month">
+            <img src="https://i.ytimg.com/vi/OLQrB2E9tOA/maxresdefault.jpg" alt="" loading="lazy" decoding="async">
+            <span class="win-yt-play" aria-hidden="true"></span>
+          </a>
+        </div>
+      </article>
+      <article class="cs">
+        <div>
+          <p class="label">Dating Coach</p>
+          <h3>$50K in 10 days</h3>
+          <ul class="bullets">
+            <li class="b">Joined without even having an offer.</li>
+            <li class="b">Built out clear positioning, a scalable group coaching program and installed the profile funnel to drive qualified leadflow.</li>
+            <li class="b b--after">Over $50,000 made 10 days later.</li>
+          </ul>
+          <p class="more"><a class="watch" href="https://youtu.be/N8NKx_zyMCY" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </div>
+        <div class="media">
+          <a class="win-yt" href="https://youtu.be/N8NKx_zyMCY" data-yt="N8NKx_zyMCY" aria-label="Play video – Dating Coach – $50K in 10 days">
+            <img src="https://i.ytimg.com/vi/N8NKx_zyMCY/maxresdefault.jpg" alt="" loading="lazy" decoding="async">
+            <span class="win-yt-play" aria-hidden="true"></span>
+          </a>
+        </div>
+      </article>
+      <article class="cs">
+        <div>
+          <p class="label">Agency Coach</p>
+          <h3>$22K → $83K/month</h3>
+          <ul class="bullets">
+            <li class="b">Was at $22K/mo.</li>
+            <li class="b">Installed a Profile funnel that drives highly qualified leads at high volume.</li>
+            <li class="b b--after">Hit $83K/mo four months later.</li>
+          </ul>
+          <p class="more"><a class="watch" href="https://youtu.be/U0j9Ct5oVZ8" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </div>
+        <div class="media">
+          <a class="win-yt" href="https://youtu.be/U0j9Ct5oVZ8" data-yt="U0j9Ct5oVZ8" aria-label="Play video – Agency Coach – $22K → $83K/month">
+            <img src="https://i.ytimg.com/vi/U0j9Ct5oVZ8/maxresdefault.jpg" alt="" loading="lazy" decoding="async">
+            <span class="win-yt-play" aria-hidden="true"></span>
+          </a>
+        </div>
+      </article>
+      <article class="cs">
+        <div>
+          <p class="label">Sales Coach</p>
+          <h3>$35K → $100K/month</h3>
+          <ul class="bullets">
+            <li class="b">Struggling to compete with bigger sales coaches at $35K/mo.</li>
+            <li class="b">Created a unique positioning angle and content formats that resonated heavily with the right audience, added a paid acquisition layer to create predictability.</li>
+            <li class="b b--after">Hit $100K/mo in 60 days.</li>
+          </ul>
+          <p class="more"><a class="watch" href="https://youtu.be/kq8y5jJKHvs" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </div>
+        <div class="media">
+          <a class="win-yt" href="https://youtu.be/kq8y5jJKHvs" data-yt="kq8y5jJKHvs" aria-label="Play video – Sales Coach – $35K → $100K/month">
+            <img src="https://i.ytimg.com/vi/kq8y5jJKHvs/maxresdefault.jpg" alt="" loading="lazy" decoding="async">
+            <span class="win-yt-play" aria-hidden="true"></span>
+          </a>
+        </div>
+      </article>
+      <article class="cs">
+        <div>
+          <p class="label">Content and sales</p>
+          <h3>$4K → $50K/month</h3>
+          <ul class="bullets">
+            <li class="b">Was at $4K/mo.</li>
+            <li class="b">Installed content and sales systems, added a paid acquisition layer.</li>
+            <li class="b b--after">Hit $50K/mo.</li>
+          </ul>
+          <p class="more"><a class="watch" href="https://youtu.be/b1qgFZMZ1pI" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </div>
+        <div class="media">
+          <a class="win-yt" href="https://youtu.be/b1qgFZMZ1pI" data-yt="b1qgFZMZ1pI" aria-label="Play video – Content and sales – $4K → $50K/month">
+            <img src="https://i.ytimg.com/vi/b1qgFZMZ1pI/maxresdefault.jpg" alt="" loading="lazy" decoding="async">
+            <span class="win-yt-play" aria-hidden="true"></span>
+          </a>
+        </div>
+      </article>
+      <article class="cs">
+        <div>
+          <p class="label">Sales Coach</p>
+          <h3>$8K → $61K/month</h3>
+          <ul class="bullets">
+            <li class="b">Was at $8K/mo.</li>
+            <li class="b">Installed a Profile funnel that drives a high volume of highly qualified leads every day.</li>
+            <li class="b b--after">Hit $43K in his first month with us, then $61K.</li>
+          </ul>
+          <p class="more"><a class="watch" href="https://youtu.be/79BJmky3xug" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </div>
+        <div class="media">
+          <a class="win-yt" href="https://youtu.be/79BJmky3xug" data-yt="79BJmky3xug" aria-label="Play video – Sales Coach – $8K → $61K/month">
+            <img src="https://i.ytimg.com/vi/79BJmky3xug/maxresdefault.jpg" alt="" loading="lazy" decoding="async">
+            <span class="win-yt-play" aria-hidden="true"></span>
+          </a>
+        </div>
+      </article>
+      <article class="cs">
+        <div>
+          <p class="label">Appointment Setting Coach</p>
+          <h3>$0 → $70,450 in 30 days</h3>
+          <ul class="bullets">
+            <li class="b">Started at $0 with no brand and no testimonials.</li>
+            <li class="b">Installed the Profile funnel and all the systems he needed to scale, used his self-case study to market and convert before he had client results.</li>
+            <li class="b b--after">Hit $45,000/month, then $70,450 in 30 days.</li>
+          </ul>
+          <p class="more"><a class="watch" href="https://youtu.be/Gei_rkgUiVk" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </div>
+        <div class="media">
+          <a class="win-yt" href="https://youtu.be/Gei_rkgUiVk" data-yt="Gei_rkgUiVk" aria-label="Play video – Appointment Setting Coach – $0 → $70,450 in 30 days">
+            <img src="https://i.ytimg.com/vi/Gei_rkgUiVk/maxresdefault.jpg" alt="" loading="lazy" decoding="async">
+            <span class="win-yt-play" aria-hidden="true"></span>
+          </a>
+        </div>
+      </article>
+      <article class="cs">
+        <div>
+          <p class="label">New Offer Launch</p>
+          <h3>$40K in 8 days</h3>
+          <ul class="bullets">
+            <li class="b">Built a brand new offer with us from scratch.</li>
+            <li class="b">Did $40K in the first 8 days of launch.</li>
+            <li class="b b--after">Now mapping the path from $100K/mo to $500K/mo.</li>
+          </ul>
+          <p class="more"><a class="watch" href="https://youtu.be/CyhiDviIVZs" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </div>
+        <div class="media">
+          <a class="win-yt" href="https://youtu.be/CyhiDviIVZs" data-yt="CyhiDviIVZs" aria-label="Play video – New Offer Launch – $40K in 8 days">
+            <img src="https://i.ytimg.com/vi/CyhiDviIVZs/maxresdefault.jpg" alt="" loading="lazy" decoding="async">
+            <span class="win-yt-play" aria-hidden="true"></span>
+          </a>
+        </div>
+      </article>
+      <article class="cs">
+        <div>
+          <p class="label">Real Estate Coach</p>
+          <h3>$56K/month</h3>
+          <ul class="bullets">
+            <li class="b">Doing inconsistent $20–30K months.</li>
+            <li class="b">Installed the Profile funnel with layers of effective organic content and paid acquisition.</li>
+            <li class="b b--after">Hit $56K/month, booking 3–9 calls per day.</li>
+          </ul>
+          <p class="more"><a class="watch" href="https://youtu.be/ZMbwGP1_IFs" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </div>
+        <div class="media">
+          <a class="win-yt" href="https://youtu.be/ZMbwGP1_IFs" data-yt="ZMbwGP1_IFs" aria-label="Play video – Real Estate Coach – $56K/month">
+            <img src="https://i.ytimg.com/vi/ZMbwGP1_IFs/maxresdefault.jpg" alt="" loading="lazy" decoding="async">
+            <span class="win-yt-play" aria-hidden="true"></span>
+          </a>
+        </div>
+      </article>
+      <article class="cs">
+        <div>
+          <p class="label">Content Agency</p>
+          <h3>$15K → $65K/month</h3>
+          <ul class="bullets">
+            <li class="b">Stuck on referrals for 3 years, swinging between $10K and $42K/mo, then dropped to $15K.</li>
+            <li class="b">Tried email, LinkedIn automation and cold paid ads with no results, then installed the Profile Funnel on his personal brand.</li>
+            <li class="b b--after">Hit $65K/mo in 90 days with qualified leads coming in every week.</li>
+          </ul>
+          <p class="more"><a class="watch" href="https://youtu.be/3Q37Zy9fsyI" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </div>
+        <div class="media">
+          <a class="win-yt" href="https://youtu.be/3Q37Zy9fsyI" data-yt="3Q37Zy9fsyI" aria-label="Play video – Content Agency – $15K → $65K/month">
+            <img src="https://i.ytimg.com/vi/3Q37Zy9fsyI/maxresdefault.jpg" alt="" loading="lazy" decoding="async">
+            <span class="win-yt-play" aria-hidden="true"></span>
+          </a>
+        </div>
+      </article>
+      <article class="cs">
+        <div>
+          <p class="label">AI Agency Coach</p>
+          <h3>$10K → $40K+/month</h3>
+          <ul class="bullets">
+            <li class="b">Was at $10K/mo with low-quality leads, a bad team and no ability to scale.</li>
+            <li class="b">Installed a Profile funnel that drives a high volume of quality leadflow, increased conversion and built a team of A-players.</li>
+            <li class="b b--after">Hit $40K+/mo within 60 days of joining.</li>
+          </ul>
+          <p class="more"><a class="watch" href="https://youtu.be/Rc9v6_ESYvM" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </div>
+        <div class="media">
+          <a class="win-yt" href="https://youtu.be/Rc9v6_ESYvM" data-yt="Rc9v6_ESYvM" aria-label="Play video – AI Agency Coach – $10K → $40K+/month">
+            <img src="https://i.ytimg.com/vi/Rc9v6_ESYvM/maxresdefault.jpg" alt="" loading="lazy" decoding="async">
+            <span class="win-yt-play" aria-hidden="true"></span>
+          </a>
+        </div>
+      </article>
+      <article class="cs">
+        <div>
+          <p class="label">Videographer Coach</p>
+          <h3>$300K+ in year one</h3>
+          <ul class="bullets">
+            <li class="b">Was at $0, no offer.</li>
+            <li class="b">Helped find his unique angle within an organic content ecosystem.</li>
+            <li class="b b--after">Scaled past $50K/month and over $300K in his first year running his coaching business.</li>
+          </ul>
+          <p class="more"><a class="watch" href="https://youtu.be/8xebuNmujS8" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </div>
+        <div class="media">
+          <a class="win-yt" href="https://youtu.be/8xebuNmujS8" data-yt="8xebuNmujS8" aria-label="Play video – Videographer Coach – $300K+ in year one">
+            <img src="https://i.ytimg.com/vi/8xebuNmujS8/maxresdefault.jpg" alt="" loading="lazy" decoding="async">
+            <span class="win-yt-play" aria-hidden="true"></span>
+          </a>
+        </div>
+      </article>
+      <article class="cs cs--nomedia">
+        <div>
+          <p class="label">Profile Funnel</p>
+          <h3>$0 → $120,000/month</h3>
+          <ul class="bullets">
+            <li class="b">Starting from zero.</li>
+            <li class="b">Reframed a generic offer and created unique positioning, built a content ecosystem to create trust and convert cold traffic.</li>
+            <li class="b b--after">Hit $120,000/month using the Profile Funnel.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+    <section class="group wrap">
+      <h2>Client Wins</h2>
+      <div class="wins">
+        <figure class="win">
+          <img src="https://www.scaleinfo.consulting/img/result-drew.webp" alt="Client result 1" width="1000" height="1214" loading="lazy" decoding="async">
+        </figure>
+        <figure class="win">
+          <img src="https://www.scaleinfo.consulting/img/result-max-cash.webp" alt="Client result 2" width="1000" height="1556" loading="lazy" decoding="async">
+        </figure>
+        <figure class="win">
+          <img src="https://www.scaleinfo.consulting/img/result-max-revenue.webp" alt="Client result 3" width="1000" height="546" loading="lazy" decoding="async">
+        </figure>
+        <figure class="win">
+          <img src="https://www.scaleinfo.consulting/img/result-toyan.webp" alt="Client result 4" width="1000" height="1125" loading="lazy" decoding="async">
+        </figure>
+        <figure class="win">
+          <img src="https://www.scaleinfo.consulting/img/result-charles.webp" alt="Client result 5" width="850" height="710" loading="lazy" decoding="async">
+        </figure>
+        <figure class="win">
+          <img src="https://www.scaleinfo.consulting/img/andres-fanbasis-100k.webp" alt="Client result 6" width="1000" height="661" loading="lazy" decoding="async">
+        </figure>
+        <figure class="win">
+          <img src="https://www.scaleinfo.consulting/img/andres-14k-day.webp" alt="Client result 7" width="1000" height="775" loading="lazy" decoding="async">
+        </figure>
+        <figure class="win">
+          <img src="https://www.scaleinfo.consulting/img/andres-jack-discord.webp" alt="Client result 8" width="654" height="901" loading="lazy" decoding="async">
+        </figure>
+        <figure class="win">
+          <img src="https://www.scaleinfo.consulting/img/julius-whatsapp-stripe.webp" alt="Client result 9" width="1000" height="1789" loading="lazy" decoding="async">
+        </figure>
+        <figure class="win">
+          <img src="https://www.scaleinfo.consulting/img/julius-slack-10500.webp" alt="Client result 10" width="1000" height="598" loading="lazy" decoding="async">
+        </figure>
+        <figure class="win">
+          <img src="https://www.scaleinfo.consulting/img/julius-selfie-5k.webp" alt="Client result 11" width="1000" height="1776" loading="lazy" decoding="async">
+        </figure>
+        <figure class="win">
+          <img src="https://www.scaleinfo.consulting/img/jon-whatsapp-97k.webp" alt="Client result 12" width="1000" height="661" loading="lazy" decoding="async">
+        </figure>
+        <figure class="win">
+          <img src="https://www.scaleinfo.consulting/img/jack-ormonroyd-25k.webp" alt="Client result 13" width="1000" height="300" loading="lazy" decoding="async">
+        </figure>
+        <figure class="win">
+          <img src="https://www.scaleinfo.consulting/img/haroon-12k-week.webp" alt="Client result 14" width="1000" height="334" loading="lazy" decoding="async">
+        </figure>
+        <figure class="win">
+          <img src="https://www.scaleinfo.consulting/img/tristan-stripe-20k.webp" alt="Client result 15" width="1000" height="1438" loading="lazy" decoding="async">
+        </figure>
+        <figure class="win">
+          <img src="https://www.scaleinfo.consulting/img/sebastian-calendar.webp" alt="Client result 16" width="1000" height="1779" loading="lazy" decoding="async">
+        </figure>
+        <figure class="win">
+          <img src="https://www.scaleinfo.consulting/img/scott-barrie-132k.webp" alt="Client result 17" width="1000" height="696" loading="lazy" decoding="async">
+        </figure>
+        <figure class="win">
+          <img src="https://www.scaleinfo.consulting/img/coastbrah-discord.webp" alt="Client result 18" width="1000" height="1258" loading="lazy" decoding="async">
+        </figure>
+        <figure class="win">
+          <img src="https://www.scaleinfo.consulting/img/gilberto-6k.webp" alt="Client result 19" width="1000" height="539" loading="lazy" decoding="async">
+        </figure>
+        <figure class="win">
+          <img src="https://www.scaleinfo.consulting/img/stallion-media-aud.webp" alt="Client result 20" width="1000" height="516" loading="lazy" decoding="async">
+        </figure>
+        <figure class="win">
+          <img src="https://www.scaleinfo.consulting/img/earnings-188k.webp" alt="Client result 21" width="1000" height="517" loading="lazy" decoding="async">
+        </figure>
+        <figure class="win">
+          <img src="https://www.scaleinfo.consulting/img/fanbasis-5figures.webp" alt="Client result 22" width="1000" height="1776" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </section>
+</div>
+<script>
+  (function () {
+    const interviews = document.querySelector('#client-results');
+    interviews.addEventListener('error', event => {
+      const img = event.target;
+      if (img instanceof HTMLImageElement && img.src.endsWith('/maxresdefault.jpg')) {
+        img.src = img.src.replace('maxresdefault', 'hqdefault');
+      }
+    }, true);
+    let active;
+    interviews.addEventListener('click', event => {
+      const poster = event.target.closest('.win-yt');
+      if (!poster || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || location.protocol === 'file:') return;
+      event.preventDefault();
+      if (active) active.frame.replaceWith(active.poster);
+      const frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + poster.dataset.yt + '?autoplay=1&rel=0';
+      frame.title = poster.getAttribute('aria-label');
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.allowFullscreen = true;
+      poster.replaceWith(frame);
+      frame.focus({preventScroll: true});
+      frame.parentElement.scrollIntoView({block: 'center'});
+      active = {poster, frame};
+    });
+  })();
+</script>
+
 <footer>
   <p>Scale Info Pty Ltd, ABN 21 703 596 230, 16/90 Kortum Drive, Burleigh Heads QLD 4220. 0413 782 400, <a href="mailto:support@scaleinfo.com.au">support@scaleinfo.com.au</a></p>
   <p class="footer-links"><a href="https://scaleinfo.com.au/about">About</a> &middot; <a href="https://scaleinfo.com.au/contact">Contact</a> &middot; <a href="https://scaleinfo.com.au/privacy">Privacy Policy</a> &middot; <a href="https://scaleinfo.com.au/terms">Terms of Use</a> &middot; <a href="https://scaleinfo.com.au/refunds">Refund and Cancellation Policy</a></p>
@@ -430,41 +1087,6 @@ function animateCount(el){
 document.querySelectorAll('.stat-num[data-target]').forEach(el=>{
   new IntersectionObserver(([e])=>{if(e.isIntersecting){animateCount(el);}},{threshold:0.5}).observe(el);
 });
-</script>
-<dialog class="interview-dialog" aria-labelledby="interview-title">
-  <div class="interview-bar">
-    <strong id="interview-title"></strong>
-    <form method="dialog"><button type="submit" aria-label="Close interview" autofocus>&times;</button></form>
-  </div>
-  <a target="_blank" rel="noopener">Watch on YouTube ↗</a>
-</dialog>
-<script>
-(function(){
-  const dialog = document.querySelector('.interview-dialog');
-  if (!dialog.showModal || location.protocol === 'file:') return;
-  const external = dialog.querySelector('a');
-  document.querySelectorAll('.result-link').forEach(link => {
-    link.setAttribute('aria-haspopup','dialog');
-    link.addEventListener('click', event => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      const title = link.querySelector('.result-role').textContent + ' interview';
-      const player = document.createElement('iframe');
-      player.title = title;
-      player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      player.referrerPolicy = 'strict-origin-when-cross-origin';
-      player.src = 'https://www.youtube-nocookie.com/embed/' + link.pathname.slice(1) + '?autoplay=1&rel=0&playsinline=1';
-      dialog.querySelector('strong').textContent = title;
-      external.href = link.href;
-      dialog.insertBefore(player, external);
-      dialog.showModal();
-    });
-  });
-  dialog.addEventListener('close', () => dialog.querySelector('iframe')?.remove());
-  dialog.addEventListener('click', event => {
-    if (event.target === dialog) dialog.close();
-  });
-})();
 </script>
 </body>
 </html>
